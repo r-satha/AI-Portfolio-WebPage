@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sathasivam Rajagopal - AWS Solutions Architect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 25%, #0066ff 50%, #0099cc 75%, #00ccff 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 204, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 150, 255, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 60% 30%, rgba(102, 255, 255, 0.15) 0%, transparent 60%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffffff, #e6ffff, #ccf7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .header .title {
+            font-size: 1.5em;
+            font-weight: 400;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.3);
+            color: #003d4d;
+            padding: 12px 18px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            font-weight: 600;
+            text-shadow: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 
+                0 15px 35px rgba(0,0,0,0.1),
+                0 5px 15px rgba(0,0,0,0.05);
+            animation: fadeInUp 1s ease-out;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 25px 50px rgba(0,0,0,0.15),
+                0 10px 25px rgba(0,0,0,0.08);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .card h3 {
+            background: linear-gradient(135deg, #0099cc, #00ccff, #0066ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(135deg, #0099cc, #00ccff, #0066ff) 1;
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .profile-summary {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #1a4d5c;
+            font-weight: 400;
+        }
+
+        .profile-summary strong {
+            background: linear-gradient(135deg, #0099cc, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #0099cc, #00ccff, #0066ff);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 153, 204, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .skill-item:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 8px 25px rgba(0, 153, 204, 0.4);
+            background: linear-gradient(135deg, #00aadd, #00ddff, #0077ff);
+        }
+
+        .experience-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(230, 250, 255, 0.9), rgba(204, 243, 255, 0.9));
+            border-radius: 15px;
+            border-left: 5px solid;
+            border-image: linear-gradient(135deg, #0099cc, #00ccff) 1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, rgba(230, 250, 255, 1), rgba(204, 243, 255, 1));
+        }
+
+        .job-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1a4d5c;
+            margin-bottom: 5px;
+        }
+
+        .company {
+            background: linear-gradient(135deg, #0099cc, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .duration {
+            color: #336677;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-description li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .job-description li:before {
+            content: "▶";
+            background: linear-gradient(135deg, #0099cc, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .education-item, .course-item {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(230, 250, 255, 0.8), rgba(204, 243, 255, 0.8));
+            border-radius: 12px;
+            border: 1px solid rgba(0, 153, 204, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .education-item:hover, .course-item:hover {
+            background: linear-gradient(135deg, rgba(230, 250, 255, 0.95), rgba(204, 243, 255, 0.95));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 153, 204, 0.1);
+        }
+
+        .degree {
+            font-weight: bold;
+            color: #1a4d5c;
+        }
+
+        .institution {
+            background: linear-gradient(135deg, #0099cc, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .achievements-list {
+            list-style: none;
+        }
+
+        .achievements-list li {
+            margin-bottom: 12px;
+            padding: 15px;
+            background: #e8f2ff;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .hobby {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .references {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .reference-item {
+            background: linear-gradient(135deg, rgba(230, 250, 255, 0.9), rgba(204, 243, 255, 0.9));
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 153, 204, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .reference-item:hover {
+            background: linear-gradient(135deg, rgba(230, 250, 255, 1), rgba(204, 243, 255, 1));
+            border-color: rgba(0, 153, 204, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 153, 204, 0.1);
+        }
+
+        .reference-name {
+            font-weight: bold;
+            color: #1a4d5c;
+        }
+
+        .reference-company {
+            background: linear-gradient(135deg, #0099cc, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .reference-contact {
+            font-size: 0.8em;
+            color: #336677;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+
+        .linkedin-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #0077b5, #00a0dc, #0099cc);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 119, 181, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .linkedin-btn:hover {
+            background: linear-gradient(135deg, #005885, #0088cc, #0077aa);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 119, 181, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Sathasivam Rajagopal</h1>
+            <div class="title">AWS SOLUTIONS ARCHITECT</div>
+            <div class="contact-info">
+                <div class="contact-item">📍 Chennai, India</div>
+                <div class="contact-item">📞 +91 9840113678</div>
+                <div class="contact-item">📧 r_satha@yahoo.co.in</div>
+            </div>
+            <a href="https://www.linkedin.com/in/sathasivam-rajagopal-aba6031/" class="linkedin-btn" target="_blank">
+                Connect on LinkedIn
+            </a>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="card">
+                    <h3>Professional Summary</h3>
+                    <div class="profile-summary">
+                        Senior Technical Specialist with <strong>17 years of experience</strong> in telecom domain, specializing in Layer 2 and Layer 3 protocol development, 5G and 4G development areas on packet data network gateway. Currently transitioning to Cloud Domain as a Cloud Architect with hands-on AWS experience.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Core Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">Amazon AWS</div>
+                        <div class="skill-item">Cloud Computing</div>
+                        <div class="skill-item">Cloud Formation</div>
+                        <div class="skill-item">Telecom 5G & 4G</div>
+                        <div class="skill-item">Multicast Routing</div>
+                        <div class="skill-item">Route-map & L3</div>
+                        <div class="skill-item">OSPF</div>
+                        <div class="skill-item">IPv6</div>
+                        <div class="skill-item">GTP</div>
+                        <div class="skill-item">DHCP</div>
+                        <div class="skill-item">C/C++</div>
+                        <div class="skill-item">Python</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Education</h3>
+                    <div class="education-item">
+                        <div class="degree">M.Tech in Advanced Computing</div>
+                        <div class="institution">SASTRA Deemed University</div>
+                        <div class="duration">2003 - 2005 | CGPA: 7.2</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="degree">B.E in Computer Science & Engineering</div>
+                        <div class="institution">Kamraj College of Engg. & Tech.</div>
+                        <div class="duration">1999 - 2003 | 72.08%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Courses</h3>
+                    <div class="course-item">
+                        <div class="degree">AWS - Cloud Computing</div>
+                        <div class="institution">Cloud Champion Ventures</div>
+                        <div class="duration">Sep 2022 - Dec 2022</div>
+                    </div>
+                    <div class="course-item">
+                        <div class="degree">Python Crash Course</div>
+                        <div class="institution">Udemy</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Interests</h3>
+                    <div class="hobbies">
+                        <span class="hobby">Cricket</span>
+                        <span class="hobby">Table Tennis</span>
+                        <span class="hobby">Movies</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-section">
+                <div class="card">
+                    <h3>Professional Experience</h3>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Senior Technical Specialist</div>
+                        <div class="company">HCL Technologies, Chennai</div>
+                        <div class="duration">September 2021 - December 2022</div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Supported senior creative staff with day-to-day technical tasks</li>
+                                <li>Prepared comprehensive design documents to guide team in feature design phase</li>
+                                <li>Led technical initiatives for cloud migration projects</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Senior Technical Lead</div>
+                        <div class="company">IP Infusion, Bangalore</div>
+                        <div class="duration">May 2019 - August 2021</div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Enhanced and sustained EKS customer solutions</li>
+                                <li>Owned multicast snooping module in Zebos device</li>
+                                <li>Resolved critical customer issues in cloud environments</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Technical Specialist</div>
+                        <div class="company">HCL Technologies, Chennai</div>
+                        <div class="duration">December 2015 - May 2019</div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Owned MLD and IGMP modules of multicast routing in IPOS SSR device</li>
+                                <li>Delivered KPI metrics on Agile Sprint basis as team contributor</li>
+                                <li>Developed features on GTPv2 protocol stack for P-GW node in LTE Network</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Technical Lead</div>
+                        <div class="company">Aricent, Chennai</div>
+                        <div class="duration">September 2012 - November 2015</div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Led major releases of ISS to Sumitomo customer on L3 modules</li>
+                                <li>Managed 4-member team for route-map feature hardening in ISS</li>
+                                <li>Provided Layer 3 and system modules sustenance through live customer debug sessions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Technical Lead</div>
+                        <div class="company">HCL Technologies, Chennai</div>
+                        <div class="duration">June 2005 - August 2012</div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Developed expertise in L2 and L3 layer protocols</li>
+                                <li>Troubleshot L3 Protocols in Cisco routers</li>
+                                <li>Created automated tools and shell scripts for porting processes</li>
+                                <li>Worked with Clear case, DDTS, and GDB tools</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Professional Achievements</h3>
+                    <ul class="achievements-list">
+                        <li><strong>CCNA Certification</strong> - Completed with 91.1% score</li>
+                        <li><strong>SPARC Award</strong> - Excellence in porting various bugs and quick ramp up</li>
+                        <li><strong>SPARC Award</strong> - Innovative porting process reducing backlog turnaround time</li>
+                        <li><strong>SPARC Award</strong> - Outstanding multicast routing protocol sustenance</li>
+                        <li><strong>SPARC Award</strong> - High-priority handling in Routing and Policy Team</li>
+                        <li><strong>Best Productivity Award</strong> - Recognized in 2010 and 2022</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Professional References</h3>
+                    <div class="references">
+                        <div class="reference-item">
+                            <div class="reference-name">Johnson Mathew</div>
+                            <div class="reference-company">HCL Technologies & IP Infusion</div>
+                            <div class="reference-contact">
+                                📧 johnson.mathew79@gmail.com<br>
+                                📞 9884990410
+                            </div>
+                        </div>
+                        <div class="reference-item">
+                            <div class="reference-name">Ramasamy Arunchalam</div>
+                            <div class="reference-company">Aricent</div>
+                            <div class="reference-contact">
+                                📧 rams.tenkasi@gmail.com<br>
+                                📞 9894682448
+                            </div>
+                        </div>
+                        <div class="reference-item">
+                            <div class="reference-name">Vigneswaran Ramados</div>
+                            <div class="reference-company">HCL Technologies</div>
+                            <div class="reference-contact">
+                                📧 rvignesmail@gmail.com<br>
+                                📞 9940161160
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling animation for better user experience
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+
+        // Add interactive skill hover effects
+        document.querySelectorAll('.skill-item').forEach(skill => {
+            skill.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05) rotate(2deg)';
+            });
+            
+            skill.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
